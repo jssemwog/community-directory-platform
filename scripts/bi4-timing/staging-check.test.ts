@@ -217,8 +217,8 @@ describe("SC-1: the record and V-1", () => {
 
   it("derives the seven-day deadline, capped at the option's latest date, and the token expiry", () => {
     expect(deletionDeadlineOf("2026-11-20T15:00:00Z", WINDOW_OPTIONS["7-day"])).toBe("2026-11-27T15:00:00.000Z");
-    expect(deletionDeadlineOf("2026-12-04T15:00:00Z", WINDOW_OPTIONS["7-day"])).toBe("2026-12-11T15:00:00.000Z");
-    expect(deletionDeadlineOf("2026-12-05T15:00:00Z", WINDOW_OPTIONS["7-day"])).toBe(new Date("2026-12-11T23:59:00-05:00").toISOString());
+    expect(deletionDeadlineOf("2026-12-20T15:00:00Z", WINDOW_OPTIONS["7-day"])).toBe("2026-12-27T15:00:00.000Z");
+    expect(deletionDeadlineOf("2026-12-21T15:00:00Z", WINDOW_OPTIONS["7-day"])).toBe(new Date("2026-12-27T23:59:00-05:00").toISOString());
     expect(tokenExpiryOf("2026-11-27T15:00:00.000Z")).toBe("2026-11-30");
     expect(WINDOW_OPTIONS["7-day"]).toMatchObject({ ceilingUsd: 30, stopUsd: 24 });
   });
@@ -240,7 +240,7 @@ describe("SC-1: the record and V-1", () => {
       ["ceiling", record({ run: { ceilingUsd: 50 } })],
       ["deadline", record({ run: { deletionDeadline: "2026-12-30T00:00:00.000Z" } })],
       ["token expiry", record({ run: { tokenExpiryAtLeast: "2026-11-27" } })],
-      ["late provisioning", record({ digitalOcean: { createdAt: "2026-12-06T00:00:00Z" } })],
+      ["late provisioning", record({ digitalOcean: { createdAt: "2026-12-22T00:00:00Z" } })],
       ["calibration collision", record({ run: { calibrationIdentities: [fixtures.pending] } })],
     ];
     for (const [label, candidate] of cases) expect(recordProblems(candidate).length, label).toBeGreaterThan(0);

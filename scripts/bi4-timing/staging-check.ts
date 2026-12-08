@@ -112,10 +112,10 @@ export interface WindowOption {
 }
 
 export const WINDOW_OPTIONS: Readonly<Record<WindowOption["id"], WindowOption>> = {
-  "7-day": { id: "7-day", days: 7, ceilingUsd: 30, stopUsd: 24, latestDeletion: "2026-12-11T23:59:00-05:00", tokenExpiryAtLeast: "2026-12-14" },
-  "14-day": { id: "14-day", days: 14, ceilingUsd: 50, stopUsd: 40, latestDeletion: "2026-12-18T23:59:00-05:00", tokenExpiryAtLeast: "2026-12-21" },
+  "7-day": { id: "7-day", days: 7, ceilingUsd: 30, stopUsd: 24, latestDeletion: "2026-12-27T23:59:00-05:00", tokenExpiryAtLeast: "2026-12-31" },
+  "14-day": { id: "14-day", days: 14, ceilingUsd: 50, stopUsd: 40, latestDeletion: "2027-01-03T23:59:00-05:00", tokenExpiryAtLeast: "2027-01-07" },
 };
-export const LATEST_PROVISIONING = "2026-12-04T23:59:00-05:00";
+export const LATEST_PROVISIONING = "2026-12-20T23:59:00-05:00";
 
 /** The rates the projection uses (§6.4). Taxes excluded. */
 export const RATES = { renderMonthlyUsd: 25, doHourlyUsd: 0.02254, doWorstCaseUsd: 15.15, daysPerMonth: 30 } as const;
