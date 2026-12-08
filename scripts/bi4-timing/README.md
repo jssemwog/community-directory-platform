@@ -624,8 +624,8 @@ connection, a TLS failure or an unclassified failure fails R-8.
 From Git Bash, with secrets only in the environment (never flags):
 
 ```bash
-export BI4_STAGING_DO_TOKEN=...          # read-only (or database:read + project:read); valid until deadline + 3 days
-export BI4_STAGING_DOADMIN_PASSWORD=...  # setup, verify, marker, predelete only
+read -rs BI4_STAGING_DO_TOKEN && export BI4_STAGING_DO_TOKEN                   # custom scopes exactly database:read, project:read, regions:read, sizes:read, actions:read (no Read Only preset); valid until deadline + 3 days
+read -rs BI4_STAGING_DOADMIN_PASSWORD && export BI4_STAGING_DOADMIN_PASSWORD   # setup, verify, marker, predelete only
 export BI4_STAGING_KEY="$(cat <out>/staging-key.secret.txt)"   # status and readiness only
 node --experimental-transform-types --import ./scripts/local-demo/register.mjs scripts/bi4-timing/cli.ts staging-<subcommand> ...
 ```
@@ -773,7 +773,7 @@ prorated per second, and DigitalOcean at its worst case, $15.15, unless the bill
 hourly accrual.
 - **$24** projected stops measurement and starts teardown.
 - **$30** is the operating ceiling.
-- **The deadline** is the cluster's creation + 7 days, and never after 2026-12-11 23:59
+- **The deadline** is the cluster's creation + 7 days, and never after 2026-12-27 23:59
   America/New_York.
 
 **The dates and estimated charges are confirmed at provisioning approval.**
