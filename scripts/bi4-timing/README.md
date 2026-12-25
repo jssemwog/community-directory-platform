@@ -773,7 +773,7 @@ prorated per second, and DigitalOcean at its worst case, $15.15, unless the bill
 hourly accrual.
 - **$24** projected stops measurement and starts teardown.
 - **$30** is the operating ceiling.
-- **The deadline** is the cluster's creation + 7 days, and never after 2026-12-27 23:59
+- **The deadline** is the cluster's creation + 7 days, and never after 2027-02-07 23:59
   America/New_York.
 
 **The dates and estimated charges are confirmed at provisioning approval.**
